@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебный портал компании</title>
+    <link rel="stylesheet" href="css/style.css">
+	<script src="js/progress.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Добро пожаловать в учебный портал</h1>
+        <p>Выберите курс для обучения</p>
+    </header>
+
+    <main>
+<section class="courses-grid">
+    <!-- Карточка курса 1 -->
+    <div class="course-card" id="course-1-card">
+        <div class="course-header">
+            <h2>Курс 1: Введение в компанию</h2>
+            <span class="progress-badge" id="progress-course1">0%</span>
+        </div>
+        <p>Для новых сотрудников: история, ценности, структура</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course1" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-1.html" class="course-link">Перейти к курсу →</a>
+    </div>
+
+    <!-- Карточка курса 2 -->
+    <div class="course-card" id="course-2-card">
+        <div class="course-header">
+            <h2>Курс 2: Работа с документами</h2>
+            <span class="progress-badge" id="progress-course2">0%</span>
+        </div>
+        <p>Внутренний документооборот и CRM</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course2" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-2.html" class="course-link">Перейти к курсу →</a>
+    </div>
+
+    <!-- Карточка курса 3 -->
+    <div class="course-card" id="course-3-card">
+        <div class="course-header">
+            <h2>Курс 3: Техника безопасности</h2>
+            <span class="progress-badge" id="progress-course3">0%</span>
+        </div>
+        <p>Инструктаж и правила поведения в офисе</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course3" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-3.html" class="course-link">Перейти к курсу →</a>
+    </div>
+
+    <!-- Карточка курса 4 -->
+    <div class="course-card" id="course-4-card">
+        <div class="course-header">
+            <h2>Курс 4: Продукт компании</h2>
+            <span class="progress-badge" id="progress-course4">0%</span>
+        </div>
+        <p>Что мы продаем и как это работает</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course4" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-4.html" class="course-link">Перейти к курсу →</a>
+    </div>
+
+    <!-- Карточка курса 5 -->
+    <div class="course-card" id="course-5-card">
+        <div class="course-header">
+            <h2>Курс 5: Навыки переговоров</h2>
+            <span class="progress-badge" id="progress-course5">0%</span>
+        </div>
+        <p>Базовый курс для отдела продаж</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course5" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-5.html" class="course-link">Перейти к курсу →</a>
+    </div>
+
+    <!-- Карточка курса 6 -->
+    <div class="course-card" id="course-6-card">
+        <div class="course-header">
+            <h2>Курс 6: Аттестация</h2>
+            <span class="progress-badge" id="progress-course6">0%</span>
+        </div>
+        <p>Итоговое тестирование для всех сотрудников</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-course6" style="width: 0%;"></div>
+        </div>
+        <a href="courses/course-6.html" class="course-link">Перейти к курсу →</a>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <p>© 2024 Учебный портал компании</p>
+    </footer>
+<!-- Кнопка сброса прогресса (только для администратора) -->
+<div style="text-align: center; margin-top: 50px; opacity: 0.5;">
+    <button onclick="resetAllProgress()" style="padding: 5px 10px; font-size: 12px;">
+        🔄 Сбросить прогресс всех курсов
+    </button>
+    <p style="font-size: 10px; color: #999;">(только для тестирования)</p>
+</div>
+</body>
+</html>

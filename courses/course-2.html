@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс 2: Охрана труда</title>
+    <!-- Подключаем тот же CSS, что и на главной -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Добавим дополнительные стили только для страницы курса -->
+    <style>
+        /* Временные стили, позже перенесем в отдельный файл */
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .course-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .course-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .course-description {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .pdf-section {
+            margin-bottom: 40px;
+        }
+        
+        .pdf-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .pdf-viewer {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+        }
+        
+        .tests-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .tests-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .tests-placeholder {
+            padding: 30px;
+            text-align: center;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px dashed #3498db;
+            color: #666;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="course-container">
+        <!-- Шапка курса -->
+        <header class="course-header">
+            <h1>Курс 2:Охрана труда</h1>
+            <p>Безопасность</p>
+        </header>
+        
+        <!-- Краткое описание курса -->
+        <div class="course-description">
+             <strong>О курсе:</strong> Научитесь работать с внутренней CRM-системой, 
+    оформлять документы и вести клиентскую базу.
+        </div>
+        
+        <!-- Блок с PDF материалом -->
+        <section class="pdf-section">
+            <h2>📚 Учебные материалы</h2>
+         <div class="pdf-viewer">
+    <!-- Простой встроенный просмотрщик браузера -->
+    <object 
+        data="../pdf/course-2.pdf" 
+        type="application/pdf"
+        width="100%" 
+        height="100%">
+        
+        <!-- Если браузер не может показать PDF -->
+        <p>Ваш браузер не может отобразить PDF. 
+           <a href="../pdf/course-2.pdf" target="_blank">Нажмите здесь, чтобы скачать файл</a>
+        </p>
+    </object>
+</div>
+
+<!-- Кнопка скачивания -->
+<p style="margin-top: 10px;">
+    <a href="../pdf/course-1.pdf" download style="color: #3498db; text-decoration: none;">
+        📥 Скачать PDF
+    </a>
+</p>
+
+        </section>
+        
+      <!-- Блок с тестами -->
+<section class="tests-section">
+    <h2>✍️ Проверка знаний</h2>
+    
+    <!-- Контейнер для тестов -->
+    <div id="test-container" class="test-container">
+        <!-- Тест 1 -->
+        <div class="test-question" id="question1">
+            <p><strong>Вопрос 1:</strong> В каком году была основана наша компания?</p>
+            
+            <label class="test-option">
+                <input type="radio" name="q1" value="2010"> 2010
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q1" value="2015"> 2015
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q1" value="2018"> 2018
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q1" value="2020"> 2020
+            </label>
+        </div>
+        
+        <!-- Тест 2 -->
+        <div class="test-question" id="question2">
+            <p><strong>Вопрос 2:</strong> Кто является генеральным директором?</p>
+            
+            <label class="test-option">
+                <input type="radio" name="q2" value="Иванов"> Иванов Иван
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q2" value="Петров"> Петров Петр
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q2" value="Сидоров"> Сидоров Сидор
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q2" value="Смирнов"> Смирнов Алексей
+            </label>
+        </div>
+        
+        <!-- Тест 3 -->
+        <div class="test-question" id="question3">
+            <p><strong>Вопрос 3:</strong> Какая основная ценность нашей компании?</p>
+            
+            <label class="test-option">
+                <input type="radio" name="q3" value="Прибыль"> Прибыль любой ценой
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q3" value="Клиент"> Клиент всегда прав
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q3" value="Команда"> Командная работа
+            </label>
+            <label class="test-option">
+                <input type="radio" name="q3" value="Инновации"> Постоянные инновации
+            </label>
+        </div>
+        
+        <!-- Кнопка проверки -->
+        <button id="check-test" class="test-button">Проверить ответы</button>
+        
+        <!-- Результат теста -->
+        <div id="test-result" class="test-result" style="display: none;"></div>
+    </div>
+	
+</section>
+        
+        <!-- Ссылка назад на главную -->
+        <a href="../index.html" class="back-link">← Вернуться к списку курсов</a>
+    </div>
+    
+    <footer>
+        <p>© 2024 Учебный портал компании</p>
+    </footer>
+<script>
+    // Правильные ответы для каждого курса
+    const correctAnswers = {
+        course1: {
+            q1: '2018',
+            q2: 'Смирнов',
+            q3: 'Клиент'
+        }
+    };
+
+    document.getElementById('check-test').addEventListener('click', function() {
+        // Собираем ответы пользователя
+        const userAnswers = {
+            q1: document.querySelector('input[name="q1"]:checked'),
+            q2: document.querySelector('input[name="q2"]:checked'),
+            q3: document.querySelector('input[name="q3"]:checked')
+        };
+        
+        // Проверяем, все ли вопросы отвечены
+        let allAnswered = true;
+        let resultHTML = '<h3>Результат:</h3>';
+        let correctCount = 0;
+        const totalQuestions = 3;
+        
+        // Проверяем каждый вопрос
+        for (let i = 1; i <= totalQuestions; i++) {
+            const questionNum = `q${i}`;
+            const userAnswer = userAnswers[questionNum];
+            const questionElement = document.getElementById(`question${i}`);
+            
+            // Убираем предыдущие классы подсветки
+            questionElement.classList.remove('correct-answer', 'wrong-answer');
+            
+            if (!userAnswer) {
+                allAnswered = false;
+                resultHTML += `<p>❌ Вопрос ${i}: не отвечен</p>`;
+            } else {
+                const isCorrect = userAnswer.value === correctAnswers.course1[questionNum];
+                
+                if (isCorrect) {
+                    correctCount++;
+                    questionElement.classList.add('correct-answer');
+                    resultHTML += `<p>✅ Вопрос ${i}: верно</p>`;
+                } else {
+                    questionElement.classList.add('wrong-answer');
+                    resultHTML += `<p>❌ Вопрос ${i}: неверно (правильный ответ: ${correctAnswers.course1[questionNum]})</p>`;
+                }
+            }
+        }
+        
+        // Показываем результат
+        const resultDiv = document.getElementById('test-result');
+        resultDiv.style.display = 'block';
+        
+        if (!allAnswered) {
+            resultDiv.className = 'test-result error';
+            resultDiv.innerHTML = '<h3>⚠️ Ответьте на все вопросы!</h3>' + resultHTML;
+        } else {
+            const percentage = (correctCount / totalQuestions) * 100;
+            resultDiv.className = 'test-result success';
+            
+            let message = '';
+            if (percentage === 100) {
+                message = '🎉 Отлично! Все ответы верны!';
+            } else if (percentage >= 70) {
+                message = '👍 Хорошо! Но есть над чем поработать.';
+            } else {
+                message = '📚 Нужно повторить материал.';
+            }
+            
+            // СОХРАНЯЕМ ПРОГРЕСС В localStorage
+            if (percentage >= 70) {  // Считаем курс пройденным, если правильных ответов >= 70%
+                localStorage.setItem('course1_progress', '100');
+                console.log('Прогресс сохранен: 100%'); // Для отладки
+            } else if (correctCount > 0) {
+                // Если есть правильные ответы, но меньше 70% - сохраняем промежуточный результат
+                const partialProgress = Math.round((correctCount / totalQuestions) * 100);
+                localStorage.setItem('course1_progress', partialProgress.toString());
+                console.log('Прогресс сохранен: ' + partialProgress + '%');
+            }
+            
+            resultDiv.innerHTML = `
+                <h3>${message}</h3>
+                <p style="font-size: 24px; font-weight: bold;">${correctCount} из ${totalQuestions} (${percentage}%)</p>
+                ${resultHTML}
+                <button onclick="resetTest()" class="test-button" style="margin-top: 15px; background-color: #6c757d;">
+                    🔄 Пройти заново
+                </button>
+            `;
+        }
+    });
+
+    // Функция для сброса теста
+    function resetTest() {
+        // Сбрасываем все радио-кнопки
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.checked = false;
+        });
+        
+        // Убираем подсветку у всех вопросов
+        document.querySelectorAll('.test-question').forEach(question => {
+            question.classList.remove('correct-answer', 'wrong-answer');
+        });
+        
+        // Прячем блок с результатами
+        const resultDiv = document.getElementById('test-result');
+        resultDiv.style.display = 'none';
+        resultDiv.innerHTML = '';
+        
+        // Сбрасываем прогресс (опционально)
+        // localStorage.removeItem('course1_progress');
+    }
+
+    // При загрузке страницы проверяем, есть ли сохраненный прогресс
+    window.addEventListener('load', function() {
+        const savedProgress = localStorage.getItem('course1_progress');
+        if (savedProgress) {
+            console.log('Ранее сохраненный прогресс для курса 1:', savedProgress + '%');
+        }
+    });
+</script>
+</body>
+</html>

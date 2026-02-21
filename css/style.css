@@ -1,0 +1,298 @@
+/* Общие стили для всего сайта */
+body {
+    font-family: Arial, Helvetica, sans-serif;  /* Легкий читаемый шрифт */
+    line-height: 1.6;                           /* Межстрочный интервал */
+    color: #333333;                              /* Темно-серый цвет текста */
+    background-color: #fafafa;                   /* Очень светлый фон */
+    margin: 0;                                   /* Убираем отступы у body */
+    padding: 20px;                               
+}
+
+header {
+    text-align: center;                          /* Заголовок по центру */
+    margin-bottom: 40px;                          /* Отступ снизу */
+}
+
+header h1 {
+    color: #2c3e50;                               /* Темно-синий цвет */
+}
+
+/* Сетка для карточек курсов */
+.courses-grid {
+    display: grid;                                /* Включаем грид-сетку */
+    grid-template-columns: repeat(3, 1fr);        /* 3 колонки равной ширины */
+    gap: 20px;                                     /* Промежутки между карточками */
+    max-width: 1200px;                             /* Максимальная ширина сетки */
+    margin: 0 auto;                                /* Центрируем сетку */
+}
+
+/* Стили для карточки курса */
+.course-card {
+    background: white;                             /* Белый фон карточки */
+    border-radius: 10px;                           /* Скругленные углы */
+    padding: 20px;                                 /* Внутренние отступы */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);        /* Легкая тень */
+    transition: transform 0.3s ease;               /* Плавная анимация при наведении */
+}
+
+.course-card:hover {
+    transform: translateY(-5px);                   /* Карточка чуть приподнимается */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);       /* Тень становится больше */
+}
+
+.course-card h2 {
+    color: #3498db;                                 /* Приятный синий для заголовков */
+    margin-top: 0;                                 /* Убираем верхний отступ */
+    font-size: 1.5em;                              
+}
+
+.course-card p {
+    color: #666666;                                 /* Серый цвет для описания */
+    margin-bottom: 20px;                           
+}
+
+/* Стили для ссылки-кнопки "Перейти к курсу" */
+.course-link {
+    display: inline-block;                         
+    background-color: #3498db;                     /* Синий фон кнопки */
+    color: white;                                   /* Белый текст */
+    text-decoration: none;                          /* Убираем подчеркивание */
+    padding: 10px 20px;                             /* Внутренние отступы */
+    border-radius: 5px;                             /* Скругление */
+    transition: background-color 0.3s ease;        
+}
+
+.course-link:hover {
+    background-color: #2980b9;                      /* Темнее при наведении */
+}
+
+/* Подвал */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #999999;
+    font-size: 0.9em;
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);      /* На планшете - 2 колонки */
+    }
+}
+
+@media (max-width: 480px) {
+    .courses-grid {
+        grid-template-columns: 1fr;                 /* На телефоне - 1 колонка */
+    }
+}
+/* Стили для тестов */
+.test-container {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.test-question {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.test-question p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.test-option {
+    display: block;
+    margin-bottom: 10px;
+    padding: 8px 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.test-option:hover {
+    background-color: #e9ecef;
+}
+
+.test-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.test-button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.test-button:hover {
+    background-color: #2980b9;
+}
+
+.test-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.test-result.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.test-result.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.correct-answer {
+    background-color: #d4edda !important;
+    border: 1px solid #c3e6cb;
+}
+
+.wrong-answer {
+    background-color: #f8d7da !important;
+    border: 1px solid #f5c6cb;
+}
+Шаг 5.3: Добавляем логику проверки тестов
+В конец файла course-1.html, перед закрывающим тегом </body>, добавьте этот скрипт:
+
+html
+<script>
+    // Правильные ответы для каждого курса
+    const correctAnswers = {
+        course1: {
+            q1: '2018',
+            q2: 'Смирнов',
+            q3: 'Клиент'
+        },
+        // Для других курсов добавим позже
+    };
+
+    document.getElementById('check-test').addEventListener('click', function() {
+        // Собираем ответы пользователя
+        const userAnswers = {
+            q1: document.querySelector('input[name="q1"]:checked'),
+            q2: document.querySelector('input[name="q2"]:checked'),
+            q3: document.querySelector('input[name="q3"]:checked')
+        };
+        
+        // Проверяем, все ли вопросы отвечены
+        let allAnswered = true;
+        let resultHTML = '<h3>Результат:</h3>';
+        let correctCount = 0;
+        const totalQuestions = 3;
+        
+        // Проверяем каждый вопрос
+        for (let i = 1; i <= totalQuestions; i++) {
+            const questionNum = `q${i}`;
+            const userAnswer = userAnswers[questionNum];
+            const questionElement = document.getElementById(`question${i}`);
+            
+            // Убираем предыдущие классы подсветки
+            questionElement.classList.remove('correct-answer', 'wrong-answer');
+            
+            if (!userAnswer) {
+                allAnswered = false;
+                resultHTML += `<p>❌ Вопрос ${i}: не отвечен</p>`;
+            } else {
+                const isCorrect = userAnswer.value === correctAnswers.course1[questionNum];
+                
+                if (isCorrect) {
+                    correctCount++;
+                    questionElement.classList.add('correct-answer');
+                    resultHTML += `<p>✅ Вопрос ${i}: верно</p>`;
+                } else {
+                    questionElement.classList.add('wrong-answer');
+                    resultHTML += `<p>❌ Вопрос ${i}: неверно (правильный ответ: ${correctAnswers.course1[questionNum]})</p>`;
+                }
+            }
+        }
+        
+        // Показываем результат
+        const resultDiv = document.getElementById('test-result');
+        resultDiv.style.display = 'block';
+        
+        if (!allAnswered) {
+            resultDiv.className = 'test-result error';
+            resultDiv.innerHTML = '<h3>⚠️ Ответьте на все вопросы!</h3>' + resultHTML;
+        } else {
+            const percentage = (correctCount / totalQuestions) * 100;
+            resultDiv.className = 'test-result success';
+            
+            let message = '';
+            if (percentage === 100) {
+                message = '🎉 Отлично! Все ответы верны!';
+            } else if (percentage >= 70) {
+                message = '👍 Хорошо! Но есть над чем поработать.';
+            } else {
+                message = '📚 Нужно повторить материал.';
+            }
+            
+            resultDiv.innerHTML = `
+                <h3>${message}</h3>
+                <p style="font-size: 24px; font-weight: bold;">${correctCount} из ${totalQuestions} (${percentage}%)</p>
+                ${resultHTML}
+            `;
+        }
+    });
+</script>
+/* Стили для прогресса */
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-badge {
+    background-color: #3498db;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #ecf0f1;
+    border-radius: 4px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #2ecc71;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Статусы курсов */
+.course-card.completed {
+    border-left: 4px solid #2ecc71;
+}
+
+.course-card.in-progress {
+    border-left: 4px solid #f39c12;
+}
+
+.course-card.not-started {
+    border-left: 4px solid #e74c3c;
+}
